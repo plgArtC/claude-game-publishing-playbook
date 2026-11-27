@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping {{GAME}} Together</title>
+<style>
+:root{--bg:#f6f2ea;--card:#fffdf8;--fg:#2a2118;--muted:#6f6254;--line:#e3d9c8;--accent:#b5541c;--accent2:#2f6f5e;--warn:#a2321f;--chip:#f0e6d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16120e;--card:#211b15;--fg:#f1e7d8;--muted:#b3a38e;--line:#3a3027;--accent:#e98a4f;--accent2:#6cc2a8;--warn:#f07a62;--chip:#2c241c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16120e;--card:#211b15;--fg:#f1e7d8;--muted:#b3a38e;--line:#3a3027;--accent:#e98a4f;--accent2:#6cc2a8;--warn:#f07a62;--chip:#2c241c;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+.deck{height:100%;display:flex;flex-direction:column}
+.stage{flex:1;position:relative;padding:24px max(16px,4vw) 8px}
+.slide{position:absolute;inset:24px max(16px,4vw) 8px;display:none;flex-direction:column;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,48px);overflow:auto;justify-content:center}
+.slide.on{display:flex}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,38px);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch;color:var(--muted);font-size:clamp(16px,1.6vw,19px)}
+ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:10px;font-size:clamp(16px,1.6vw,20px);max-width:70ch}
+li::marker{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);min-width:0}
+.box h3{margin:0 0 8px;font-size:17px}
+.box ul{font-size:15px;gap:6px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.step{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);min-width:0}
+.step b{display:block;color:var(--accent);font-size:13px;letter-spacing:.08em}
+.step span{font-size:15px}
+.you{border-color:var(--accent2)}
+.you b{color:var(--accent2)}
+.warn{border-left:4px solid var(--warn);padding:12px 16px;background:var(--chip);border-radius:8px;font-size:15px;max-width:75ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border-radius:999px;padding:6px 12px;font-size:14px}
+.big{font-size:clamp(44px,8vw,92px);font-weight:800;color:var(--accent);line-height:1}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,4vw) 18px}
+.nav button{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font:inherit;cursor:pointer;white-space:nowrap}
+.nav button:hover{border-color:var(--accent)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--accent)}
+.legend{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="deck">
+<div class="stage">
+
+<section class="slide on">
+  <div class="kicker">{{PLATFORMS}}</div>
+  <h1>How we'll ship {{GAME}} together</h1>
+  <p>A two-minute map before we touch any store. I'll handle the building, packaging, store pages and reminders. You keep the keys and say "yes" before anything goes public.</p>
+  <div class="chips"><span class="chip">Updates</span><span class="chip">Uploads</span><span class="chip">Store pages</span><span class="chip">Sales &amp; festivals</span><span class="chip">Reminders</span></div>
+  <p class="legend">Use ← → or the buttons below.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">The kit</div>
+  <h2>Experience from months of real releases, loaded in advance</h2>
+  <div class="grid">
+    <div class="box"><h3>Steam</h3><ul><li>SteamPipe builds, going live</li><li>Store page, tags, capsules</li><li>Demo, events, sales</li></ul></div>
+    <div class="box"><h3>Epic Games Store</h3><ul><li>BuildPatchTool uploads</li><li>Artifacts, Live updates</li><li>Review via Stage</li></ul></div>
+    <div class="box"><h3>Google Play</h3><ul><li>AAB build, you sign</li><li>Closed test, production</li><li>Policy forms</li></ul></div>
+    <div class="box"><h3>Around it</h3><ul><li>Packaging &amp; hashes</li><li>Marketing routine</li><li>Release log</li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Before we start</div>
+  <h2>First I read the rules. All of them.</h2>
+  <ul>
+    <li>For every store we enter, I read its official docs first: review rules, store page rules, asset sizes, pricing, discounts, payouts.</li>
+    <li>I write it into an <b>expertise note</b> and a <b>roadmap</b>: steps, who does what, waiting times, dates.</li>
+    <li>Pricing and marketing: I research similar games, regional prices and festivals, and give you a plan with sources. You decide.</li>
+    <li>We start building only when the whole path is clear. Most of our lost hours came from rules we met too late.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Spending wisely</div>
+  <h2>Prepare everything first, publish fast</h2>
+  <div class="flow">
+    <div class="step"><b>1 · RESEARCH ONCE</b><span>Docs, festivals, curators, tags. Saved as notes, reused.</span></div>
+    <div class="step"><b>2 · PREPARE</b><span>Texts, art, GIFs, patch notes, emails. You review.</span></div>
+    <div class="step"><b>3 · TRANSLATE ONCE</b><span>One file per release, every language, reused on every store.</span></div>
+    <div class="step"><b>4 · PUBLISH</b><span>Mostly clicking. Fast and cheap.</span></div>
+  </div>
+  <p>Before anything expensive, I'll tell you the plan in two lines and wait for your go.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Who does what</div>
+  <h2>I do the work. You hold the keys.</h2>
+  <div class="grid">
+    <div class="box"><h3>Me</h3><ul><li>Build, package, split, verify hashes</li><li>Write store text, make art and event images</li><li>Fill dashboards, schedule events and discounts</li><li>Keep the release log, set reminders, check the live store</li></ul></div>
+    <div class="box"><h3>You</h3><ul><li>Type every password, 2FA code and secret</li><li>Sign Android builds with your own key</li><li>Run the upload tools that need secrets</li><li>Say "yes" before publish, submit, send or spend</li></ul></div>
+  </div>
+  <div class="warn">I never open key files or password notes, never solve CAPTCHAs, and never enter ID, bank or card details.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Steam · an update</div>
+  <h2>Six steps, about ten minutes of your time</h2>
+  <div class="flow">
+    <div class="step"><b>1 · ME</b><span>Bump version, build full + demo</span></div>
+    <div class="step"><b>2 · ME</b><span>Pack, hash, write the log</span></div>
+    <div class="step you"><b>3 · YOU</b><span>Run the upload (SteamPipe)</span></div>
+    <div class="step"><b>4 · ME</b><span>Check the new BuildID</span></div>
+    <div class="step you"><b>5 · YOU say yes</b><span>Set live on default</span></div>
+    <div class="step"><b>6 · ME</b><span>Patch notes, check the store</span></div>
+  </div>
+  <div class="warn">Steam only makes a new build if the files really changed, and its build list shows Pacific time. Both have cost people hours.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Epic · two different roads</div>
+  <h2>Builds go one way, store changes another</h2>
+  <div class="grid">
+    <div class="box"><h3>New build</h3><ul><li>You run the upload script and enter the secret</li><li>I make the new binary active</li><li>Live update → publish</li><li>Every upload needs a <b>new version label</b></li></ul></div>
+    <div class="box"><h3>Store page, offers, dates</h3><ul><li>Edit in Dev → push to Stage</li><li>Submit for review, then wait</li><li>Stage is locked while in review</li><li>When approved → push to Live</li></ul></div>
+  </div>
+  <p>I'll set a daily reminder to check the review until it's through.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Epic · first time</div>
+  <h2>No surprises: outside companies check you first</h2>
+  <ul>
+    <li><b>Payout setup</b> in a separate supplier portal (bank details, takes days to verify)</li>
+    <li><b>Tax form</b> through a third-party form service (non-US: usually W-8BEN)</li>
+    <li><b>Identity verification</b> for the trader declaration</li>
+    <li><b>Age ratings</b> through IARC. Some countries refuse content like simulated gambling.</li>
+  </ul>
+  <div class="warn">The EU trader page is <b>public</b>: name, address, phone and email. Use a business email before it goes live. Watch the inbox (and spam) for each service.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Google Play · new personal accounts</div>
+  <div class="big">12 × 14</div>
+  <h2>12 testers, opted in for 14 days in a row, before production</h2>
+  <ul>
+    <li>Invite 20+ people; some never opt in. Someone who leaves starts again from zero.</li>
+    <li>Ship fixes to the closed track during the test. It helps, and doesn't reset anything.</li>
+    <li>I'll build the calendar: day 2 check, every 3–4 days, day 14 application, decision email.</li>
+    <li>The application wants concrete answers. I'll keep the feedback log for it.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">iOS · if you want it</div>
+  <h2>The first wall wasn't code. It was paying Apple.</h2>
+  <ul>
+    <li>Our enrollment fee wouldn't go through, customer service couldn't fix it, and developer support tickets took days to weeks per reply.</li>
+    <li>So we start enrollment <b>weeks early</b>, check the card allows international online payments, and try both the web and the Apple Developer app.</li>
+    <li>No Mac or iPhone? Cloud macOS builds, simulator screenshots, TestFlight on an iPad.</li>
+    <li>Same EU trader question as Epic: your contact details become public.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Uploads &amp; packaging</div>
+  <h2>One lane per store, one log for everything</h2>
+  <ul>
+    <li>Separate trees for Steam, Epic and Android (and their demos). Store-specific text never leaks across.</li>
+    <li>Version bumped everywhere it lives; labels unique per upload.</li>
+    <li>Big files split into parts with a join script that <b>checks the SHA-256</b> before installing.</li>
+    <li>I verify the hash again on your disk, then write the release log.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">How I won't forget</div>
+  <h2>Our memory lives in documents, not in this chat</h2>
+  <ul>
+    <li><b>START-HERE</b>: status per store, your rules, folder map, how to build each lane. I read it every session.</li>
+    <li><b>Upload methods &amp; versions</b>: every package with version, size and SHA-256, so versions never get mixed up.</li>
+    <li><b>Numbered work notes</b> per release: what you asked, what changed, what's left.</li>
+    <li><b>A vault</b> after each big release: all source trees and scripts in a dated archive, kept in two places.</li>
+    <li>Reminders for every date that matters.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Extras we've done</div>
+  <h2>Workshop mods and clean assets</h2>
+  <div class="grid">
+    <div class="box"><h3>Steam Workshop</h3><ul><li>Cloud quota + file transfer settings first</li><li>Test on a beta branch</li><li>Ship one example mod before going public</li><li>Players must accept Valve's Workshop agreement</li></ul></div>
+    <div class="box"><h3>Assets</h3><ul><li>Inventory: source, license, receipt for everything</li><li>No "non-commercial" licenses in a paid game</li><li>Disclose AI use honestly and consistently</li><li>Screenshots show the real game only</li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Be careful</div>
+  <h2>The mistakes that cost us the most</h2>
+  <ul>
+    <li>Raising a price locks discounts for 30 days. Discounts need about 30 days between them.</li>
+    <li>Plan festivals <b>before</b> weekly deals, or you join without a discount.</li>
+    <li>Capsules: game name and art only. A demo capsule must not say "Demo".</li>
+    <li>Choosing a file isn't uploading it. Always check the live store page afterwards.</li>
+    <li>Never ask for a review in exchange for a key. Emails asking about your sales are usually marketing bots.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Marketing</div>
+  <h2>A steady rhythm beats one loud post</h2>
+  <div class="grid">
+    <div class="box"><h3>Announcements</h3><ul><li>Major Update only for real milestones</li><li>Patch notes for the rest</li><li>A few visibility rounds (5): spend them wisely</li></ul></div>
+    <div class="box"><h3>Sales &amp; festivals</h3><ul><li>Register for every themed fest that fits</li><li>Sale events go visible a few days early</li><li>Line up Epic and Steam discounts</li></ul></div>
+    <div class="box"><h3>Media</h3><ul><li>Gameplay trailer, readable without sound</li><li>6–12 s GIF loops for the store</li><li>Fresh screenshots after big updates</li></ul></div>
+    <div class="box"><h3>People</h3><ul><li>Curator Connect 2–4 weeks before a sale</li><li>Small streamers, one follow-up at most</li><li>Track every key</li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Open these first</div>
+  <h2>Accounts and addresses before launch</h2>
+  <ul>
+    <li><b>A business email</b> for the game (store contact + trader declaration)</li>
+    <li><b>A support email</b> players can see (can be the same)</li>
+    <li><b>A privacy policy page</b> (free hosting is fine; must stay online)</li>
+    <li>Developer accounts: Steamworks, Epic Developer Portal, Google Play Console</li>
+    <li>Taxes: ask a local accountant before money arrives</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="kicker">Let's set up</div>
+  <h2>I'll ask you a few things now</h2>
+  <ul>
+    <li>Which stores are live, which are next?</li>
+    <li>Your Steam App ID(s) and depot ID(s), Epic product and artifact names, Android package name</li>
+    <li>Where do builds and source live on your computer?</li>
+    <li>Which steps should always wait for your "yes"?</li>
+    <li>Any dates coming up: sales, festivals, an update?</li>
+  </ul>
+  <p>I'll keep the answers in a private project note (no passwords, ever) and start the release log.</p>
+</section>
+
+</div>
+<div class="nav">
+  <button id="prev" aria-label="Previous slide">← Back</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" aria-label="Next slide">Next →</button>
+</div>
+</div>
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('.slide')),i=0,d=document.getElementById('dots');
+  s.forEach(function(){var e=document.createElement('span');e.className='dot';d.appendChild(e)});
+  var dots=[].slice.call(d.children);
+  function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(x,k){x.classList.toggle('on',k===i)});dots.forEach(function(x,k){x.classList.toggle('on',k===i)})}
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  document.getElementById('next').onclick=function(){go(i+1)};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' ')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+  var x0=null;document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));x0=null},{passive:true});
+  go(0);
+})();
+</script>
+</body>
+</html>

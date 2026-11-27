@@ -1,0 +1,4 @@
+Asset or pack,Where used,Source (URL / store / tool),License,Proof (receipt / license file / prompt log),Attribution needed,Notes
+Example font,UI titles,https://fonts.google.com,OFL 1.1,license.txt in repo,No,
+Example SFX pack,Combat sounds,<store page>,Commercial license,receipt-2026-01-01.pdf,No,
+Example AI-generated portraits,Character select,<tool name>,Tool terms of service,prompts/portraits.md,No,Disclosed in store AI survey

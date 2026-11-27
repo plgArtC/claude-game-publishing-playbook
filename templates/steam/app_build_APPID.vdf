@@ -1,0 +1,19 @@
+"AppBuild"
+{
+	"AppID" "<APP_ID>"
+	"Desc" "<version> - <short description>"
+
+	// "Preview" "1"   // uncomment for a dry run (nothing uploads)
+
+	"ContentRoot" "..\content\<GameFolder>\"
+	"BuildOutput" "..\output\"
+
+	// Optional: put the build on a beta branch automatically.
+	// "default" cannot be set from here; promote in Steamworks.
+	// "SetLive" "beta"
+
+	"Depots"
+	{
+		"<DEPOT_ID>" "depot_build_<DEPOT_ID>.vdf"
+	}
+}
